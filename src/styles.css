@@ -1,0 +1,79 @@
+/* You can add global styles to this file, and also import other style files
+.custom-tooltip {
+  background: #333;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  z-index: 1000;
+  pointer-events: none; 
+} */
+/* White speech-bubble with subtle border and shadow */
+.bubble-tooltip {
+  position: fixed;                 /* the directive sets top/left */
+  background: #fff;
+  color: #111;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 12px;
+  padding: 10px 12px;
+  max-width: 280px;                /* prevents the "long bar" */
+  white-space: normal;             /* allow wrapping */
+  word-break: break-word;
+  line-height: 1.25;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  pointer-events: none;
+  z-index: 9999;
+  animation: bubble-in .15s ease-out;
+}
+
+/* Arrow using a rotated square (diamond) for crisp border match */
+.bubble-tooltip::after,
+.bubble-tooltip::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+}
+
+/* Arrow fill */
+.bubble-tooltip::after {
+  background: #fff;
+}
+
+/* Arrow border (slightly bigger to create border around the fill) */
+.bubble-tooltip::before {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+  box-shadow: -1px -1px 0 0 rgba(0,0,0,0.15);
+}
+
+/* When tooltip is above the element, arrow points downward at the bottom */
+.bubble-tooltip[data-position="top"]::after,
+.bubble-tooltip[data-position="top"]::before {
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* When tooltip is below the element, arrow points upward at the top */
+.bubble-tooltip[data-position="bottom"]::after,
+.bubble-tooltip[data-position="bottom"]::before {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  /* flip border shadow for top arrow */
+}
+.bubble-tooltip[data-position="bottom"]::before {
+  box-shadow: 1px 1px 0 0 rgba(0,0,0,0.15);
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
